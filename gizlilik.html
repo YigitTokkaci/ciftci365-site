@@ -50,6 +50,7 @@
 </div>
 <div class="kap metin">
   <p class="yururluk">Yürürlük tarihi: 17 Aralık 2026</p>
+  <p class="yururluk">Son güncelleme: 17 Aralık 2026</p>
   <p>Bu metin, Çiftçi365 uygulamasını kullanırken girdiğin bilgilerin nerede tutulduğunu, telefonundan hangi bilgilerin çıktığını ve nasıl silebileceğini açıklar. Uygulamanın bugünkü sürümünü anlatır. Bu web sitesi için ayrıca <a href="#web-sitesi">"Bu web sitesi"</a> bölümüne bak.</p>
 
   <div class="ozet">
@@ -80,7 +81,8 @@
   </nav>
 
   <h2 id="sorumlu">1. Veri sorumlusu ve iletişim</h2>
-  <p>Veri sorumlusu, Çiftçi365 uygulamasının geliştiricisidir. Bu metinle ilgili soruların ve başvuruların için: <strong>Destek e-posta adresi yakında burada.</strong> Adres yayınlanana kadar <a href="destek.html">Destek</a> sayfasına bak.</p>
+  <p>Veri sorumlusu: <strong>Yiğit Tokkacı</strong>, Çiftçi365 uygulamasının geliştiricisi.</p>
+  <p>Bu metinle ilgili soruların ve başvuruların için: <a href="mailto:info@ciftci365.com">info@ciftci365.com</a></p>
 
   <h2 id="nerede">2. Kayıtların nerede tutulur</h2>
   <p>Çiftçi365 internetsiz çalışır. Uygulamaya girdiğin bilgiler telefonundaki uygulama veritabanında saklanır. Bu kayıtlar bir sunucuya gönderilmez ve uygulamayı geliştiren taraf dahil hiç kimse bunlara uzaktan erişemez.</p>
@@ -93,8 +95,8 @@
       <thead><tr><th scope="col">Bilgi</th><th scope="col">Amaç</th><th scope="col">Nerede</th></tr></thead>
       <tbody>
         <tr><td data-etiket="Bilgi">Ad, soyad, kullanıcı adı</td><td data-etiket="Amaç">Uygulamaya giriş, seni ekranda tanımak, aynı telefondaki hesapları ayrı tutmak</td><td data-etiket="Nerede">Telefonda</td></tr>
-        <tr><td data-etiket="Bilgi">Şifre</td><td data-etiket="Amaç">Giriş. Düz metin olarak değil, geri döndürülemez bir özet (SHA-256) olarak saklanır.</td><td data-etiket="Nerede">Telefonda</td></tr>
-        <tr><td data-etiket="Bilgi">Güvenlik sorusu ve cevabı</td><td data-etiket="Amaç">Şifreni unutursan sıfırlayabilmen için. Cevap da özet olarak saklanır.</td><td data-etiket="Nerede">Telefonda</td></tr>
+        <tr><td data-etiket="Bilgi">Şifre</td><td data-etiket="Amaç">Giriş. Düz metin olarak saklanmaz: rastgele bir tuz eklenerek yavaş ve geri döndürülemez bir yöntemle (PBKDF2-HMAC-SHA256) özetlenir; yalnızca bu özet saklanır.</td><td data-etiket="Nerede">Telefonda</td></tr>
+        <tr><td data-etiket="Bilgi">Güvenlik sorusu ve cevabı</td><td data-etiket="Amaç">Şifreni unutursan sıfırlayabilmen için. Cevap da şifre gibi tuzlu ve yavaş bir özet (PBKDF2-HMAC-SHA256) olarak saklanır.</td><td data-etiket="Nerede">Telefonda</td></tr>
         <tr><td data-etiket="Bilgi">Şehir / ilçe (isteğe bağlı)</td><td data-etiket="Amaç">Hava durumu konumunu ayarlamak</td><td data-etiket="Nerede">Telefonda; ad, konumu bulmak için Open-Meteo'ya gönderilir (bölüm 4)</td></tr>
         <tr><td data-etiket="Bilgi">E-posta ve telefon (isteğe bağlı)</td><td data-etiket="Amaç">Yalnızca kendi kaydında durur; sana mesaj göndermek için kullanılmaz</td><td data-etiket="Nerede">Telefonda</td></tr>
         <tr><td data-etiket="Bilgi">Tarım kayıtların: tarlalar, gider, gelir, satış, alacak, tahsilat, depo, ekip, yövmiye, araç, görev</td><td data-etiket="Amaç">Maliyet, kâr, verim ve alacak hesapları, raporlar, hatırlatmalar</td><td data-etiket="Nerede">Telefonda</td></tr>
@@ -120,7 +122,7 @@
   <h3>Fatura tarama (Google ML Kit)</h3>
   <ul>
     <li>Fatura ve karekod okuma, Google'ın ML Kit aracıyla <strong>tamamen telefonunda</strong> yapılır. Faturanın görüntüsü ve okunan yazılar Google'a ya da bize gönderilmez.</li>
-    <li>Ancak ML Kit, aracın çalışmasını izlemek ve geliştirmek için Google'a kullanım ve hata istatistikleri gönderir: telefonun modeli ve işletim sistemi sürümü, uygulamanın adı ve sürümü, bu kuruluma özel rastgele bir kimlik, aracın ne kadar sürede çalıştığı, araç ayarları, olay türü ve hata kodları. Bu bilgiler adını, e-postanı ya da fatura içeriğini içermez.</li>
+    <li>Ancak ML Kit, aracın çalışmasını izlemek ve geliştirmek için Google'a kullanım ve hata istatistikleri gönderir: telefonun modeli ve işletim sistemi sürümü, uygulamanın adı ve sürümü, seni doğrudan tanımlamayan, bu kuruluma özgü bir kimlik, aracın ne kadar sürede çalıştığı, araç ayarları, olay türü ve hata kodları. Bu bilgiler adını, e-postanı ya da fatura içeriğini içermez.</li>
     <li>Bu gönderim tarama yapıldıktan sonra olur; Google'ın belgelediği bir kapatma yolu yoktur. Fatura taramayı kullanmazsan bu istatistik oluşmaz.</li>
     <li>Google bu verileri ABD dahil yurt dışındaki sunucularında işleyebilir. Google'ın açıklamaları: <a href="https://developers.google.com/ml-kit/terms" rel="noopener">ML Kit koşulları</a>, <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">Android veri beyanı</a>, <a href="https://developers.google.com/ml-kit/ios-data-disclosure" rel="noopener">iOS veri beyanı</a>.</li>
   </ul>
@@ -137,6 +139,7 @@
     <li><span class="yol">Diğer → Yedek → "Yeni Yedek Al"</span> ile tek bir yedek dosyası (zip) oluşturulur ve önce uygulamanın kendi klasöründe saklanır.</li>
     <li>Yedek dosyası, telefondaki uygulama veritabanının tam kopyasını ve taranan faturaları içerir. Aynı telefonda birden fazla hesap varsa hepsinin kayıtları yedekte bulunur. Şifreler yedekte de yalnızca özet olarak durur. Dosya ayrıca şifrelenmez.</li>
     <li>Yedek hiçbir yere kendiliğinden gönderilmez. Paylaşım menüsüyle nereye gönderirsen (WhatsApp, e-posta, Google Drive, iCloud vb.) dosya oraya gider ve o hizmetin kurallarına tabi olur. Gönderdiğin yedeğin güvenliği senin sorumluluğundadır.</li>
+    <li><span class="yol">Ayarlar → Hesabı Sil</span>, bu telefonda yalnızca o hesabın kayıtlarını içeren yedekleri de siler. Başka bir hesabın kayıtlarını da içeren yedekler silinmez (bölüm 9).</li>
     <li>Uygulamayı kaldırınca telefondaki yedekler de silinir; telefon dışına gönderdiğin kopyalar kalır.</li>
   </ul>
 
@@ -162,15 +165,15 @@
   <h2 id="saklama">9. Saklama ve silme</h2>
   <ul>
     <li>Kayıtların, sen silene kadar telefonunda kalır.</li>
-    <li>Tek tek sildiğin kayıtlar ve <span class="yol">Ayarlar → Verileri Sıfırla</span> ile silinenler ekrandan ve hesaplardan kalkar, ama telefondaki veritabanında "silindi" işaretiyle durur.</li>
-    <li><span class="yol">Ayarlar → Hesabı Sil</span> hesabını ve ona ait bütün kayıtları (silindi işaretli olanlar dahil) ve taranan faturaları telefondan kalıcı olarak siler. Daha önce aldığın yedek dosyaları ayrıca silinmelidir.</li>
+    <li>Tek tek sildiğin kayıtlar ve <span class="yol">Ayarlar → Verileri Sıfırla</span> ile silinenler ekrandan ve hesaplardan kalkar, ama telefondaki veritabanında "silindi" işaretiyle durur. Verileri Sıfırla taranan fatura dosyalarını ve aldığın yedekleri silmez.</li>
+    <li><span class="yol">Ayarlar → Hesabı Sil</span> hesabını, ona ait bütün kayıtları (silindi işaretli olanlar dahil), taranan faturaları ve bu telefonda yalnızca bu hesabın kayıtlarını içeren yedek dosyalarını kalıcı olarak siler. Başka bir hesabın kayıtlarını da içeren yedekler silinmez; onları <span class="yol">Diğer → Yedek</span>'ten elle silebilirsin.</li>
     <li>Uygulamayı telefondan kaldırmak, telefondaki bütün hesapları, kayıtları ve yedekleri siler.</li>
   </ul>
   <p>Adım adım anlatım: <a href="hesap-silme.html">Hesap ve veri silme</a>.</p>
 
   <h2 id="haklar">10. Hakların</h2>
   <p>6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesi kapsamında; verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, işlenme amacını öğrenme, aktarıldığı tarafları bilme, eksik ya da yanlış verinin düzeltilmesini ve silinmesini isteme, itiraz etme ve zarara uğrarsan giderilmesini isteme haklarına sahipsin.</p>
-  <p>Kayıtların yalnızca telefonunda durduğu için bu hakları çoğunlukla doğrudan uygulamada kullanabilirsin: kayıtlarını görüntüleyebilir, düzeltebilir ve silebilirsin. Google'a giden ML Kit istatistiği seninle eşleştirilemediği için bizim bunları bulma ya da silme yolumuz yoktur. Başvuruların için destek e-posta adresi yakında bu sayfada olacak.</p>
+  <p>Kayıtların yalnızca telefonunda durduğu için bu hakları çoğunlukla doğrudan uygulamada kullanabilirsin: kayıtlarını görüntüleyebilir, düzeltebilir ve silebilirsin. ML Kit istatistiği doğrudan Google'a gider ve bize ulaşmaz; adını ya da hesabını içermediği için bizim bunları bulma ya da silme yolumuz yoktur. Başvuruların için: <a href="mailto:info@ciftci365.com">info@ciftci365.com</a> (bölüm 1).</p>
 
   <h2 id="web-sitesi">11. Bu web sitesi</h2>
   <p>ciftci365.com çerez kullanmaz, ziyaretini izlemez, analiz ya da reklam aracı içermez ve başka sitelerden yazı tipi ya da kod yüklemez. Site, barındırma hizmeti (GitHub Pages) üzerinden sunulur; barındırma sağlayıcısı güvenlik ve işletim için ziyaretçilerin IP adresini teknik kayıtlarında tutabilir.</p>

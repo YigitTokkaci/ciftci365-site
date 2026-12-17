@@ -96,18 +96,22 @@ bir iki dakikada yayınlar.
 
 ## Açık işler
 
-- **Destek e-posta adresi:** her yerde "Destek e-posta adresi yakında burada"
-  yazıyor (`gizlilik.html` bölüm 1 ve 10, `hesap-silme.html` bölüm 7,
-  `kullanim-kosullari.html` bölüm 9, `destek.html`). Adres açılınca bunları
-  `mailto:` bağlantısıyla değiştir.
+- **Destek e-posta adresi:** `kullanim-kosullari.html` bölüm 9 ve
+  `destek.html`'de "Destek e-posta adresi yakında burada" yazıyor. Hazır
+  değişiklik `destek-eposta` dalında (`info@ciftci365.com`, `mailto:`
+  bağlantısı); Zoho Mail kurulup adres çalışınca o dal `main`'e alınır.
+  Veri sorumlusu iletişimi (`gizlilik.html` bölüm 1 ve 10, `hesap-silme.html`
+  bölüm 7) şimdiden `info@ciftci365.com`.
 - **Mağaza bağlantıları:** `index.html`'deki "Yakında" düğmeleri (iki yer).
   Apple ve Google'ın resmî rozetlerini kullanacaksan kendi sitelerindeki
   kurallara göre indirip `assets/img/` altına koy (dışarıdan yükleme yok).
 - **Hukuk incelemesi:** metinler avukat incelemesinden sonra güncellenecek;
-  güncellenince "Yürürlük tarihi" ve `sitemap.xml`'deki `lastmod` değişir.
-- **Veri sorumlusu:** `gizlilik.html` bölüm 1'de veri sorumlusu "uygulamanın
-  geliştiricisi" olarak geçiyor; ad/unvan ve adres hukuk incelemesinde
-  eklenecek.
+  güncellenince "Yürürlük tarihi", "Son güncelleme" ve `sitemap.xml`'deki
+  `lastmod` değişir. Metinler uygulamadaki `YasalMetinler` ile aynı
+  davranışı anlatmalı (Build 25'te eşitlendi).
+- **Veri sorumlusu:** `gizlilik.html` bölüm 1: Yiğit Tokkacı,
+  info@ciftci365.com. Açık adresin yazılması gerekip gerekmediği hukukçuya
+  sorulacak.
 - **Hesapla giriş / bulut yedek / anketler yayına girerse** gizlilik ve hesap
   silme sayfaları güncellenmeli (sunucudaki hesabın silinmesi, Supabase,
   e-postalar).
