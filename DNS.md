@@ -1,4 +1,4 @@
-# ciftci365.com DNS ayarları (GitHub Pages + Zoho Mail)
+# ciftci365.com DNS ayarları (GitHub Pages; e-posta için yer)
 
 Bu belge yalnız `ciftci365.com` (kök alan adı, "apex") ve
 `www.ciftci365.com` içindir. Kayıtları alan adını aldığın firmanın (kayıt
@@ -10,8 +10,9 @@ Bu belge yalnız `ciftci365.com` (kök alan adı, "apex") ve
   kullanıcı adın `ornekkullanici` ise `KULLANICI_ADI.github.io` →
   `ornekkullanici.github.io`. Repo adı (`ciftci365-site`) hiçbir DNS kaydına
   yazılmaz.
-- `<…>` ile gösterilen değerler (doğrulama kodları, DKIM anahtarı) GitHub ya
-  da Zoho panelinin sana gösterdiği değerlerdir; birebir kopyala.
+- `<…>` ile gösterilen değerler (doğrulama kodları, DKIM anahtarı) GitHub'ın
+  ya da e-posta hizmetinin panelinin sana gösterdiği değerlerdir; birebir
+  kopyala.
 
 **Sıra önemli:** önce GitHub'da alan adını doğrula ve Pages'te özel alan
 adını gir (adım 1–2), sonra site kayıtlarını ekle (adım 3–4). Böylece başka
@@ -98,25 +99,37 @@ A kayıtları ya da yönlendirme ayarı varsa kaldır; yalnız yukarıdaki dört
   adda başka kayıt bulunamaz.
 - GitHub, `www` ile gelenleri `https://ciftci365.com`'a yönlendirir.
 
-## 5. Zoho Mail kayıtları ve GitHub Pages ile birlikte yaşamaları
+## 5. E-posta için yer bırak (hizmet sonra seçilecek)
 
-`info@ciftci365.com` Zoho Mail'de açılacak. Zoho'nun istediği kayıtlar
-GitHub Pages kayıtlarıyla **çakışmaz**:
+`info@ciftci365.com` açılacak; hangi hizmetle (Zoho Mail ya da Google
+Workspace) karar sonra. **Şimdi e-posta kaydı girme.** Site için adım 3–4
+yeterli; e-posta kayıtları hizmet seçilince eklenir ve site kayıtlarıyla
+**çakışmaz**:
 
 - Kök alan adında **A/AAAA (site)** ile **MX ve TXT (e-posta)** aynı anda
   bulunabilir; DNS bunu destekler. Tarayıcı A/AAAA'ya, posta sunucuları
   MX'e bakar.
-- DKIM ve Zoho doğrulaması (CNAME seçilirse) **alt adlarda** durur
-  (`zmail._domainkey`, `zb…`); site kayıtlarına dokunmaz.
-- Tek çakışma kök alan adına CNAME eklemek olurdu (adım 3: ekleme).
+- DKIM ve doğrulama kayıtlarının çoğu **alt adlarda** durur
+  (`zmail._domainkey`, `google._domainkey`, `zb…`); site kayıtlarına
+  dokunmaz.
+- Tek çakışma kök alan adına CNAME, ALIAS ya da URL yönlendirmesi eklemek
+  olurdu (adım 3: ekleme). Bunu yapmadığın sürece e-posta sonradan
+  sorunsuz eklenir.
 - Kök alan adında **yalnız bir SPF kaydı** (`v=spf1` ile başlayan TXT)
   olabilir. İkinci bir `v=spf1` kaydı eklenirse ikisi de geçersiz sayılır.
-  Kök alan adından başka bir hizmet de posta gönderecekse onun `include:`'u
-  aynı kayda eklenir (örnek: `v=spf1 include:zoho.eu include:ornek.com ~all`).
-  SPF olmayan öteki TXT kayıtları (Zoho doğrulaması, başka doğrulamalar)
-  kök alan adında yan yana durabilir.
+  Seçtiğin hizmetin `include:`'u tek kayda yazılır. SPF olmayan öteki TXT
+  kayıtları (doğrulamalar) kök alan adında yan yana durabilir.
+- O güne kadar `info@ciftci365.com`'a gelen e-posta geri döner. Sitede ve
+  uygulamada destek e-postası "yakında" yazıyor; gizlilik politikasındaki
+  veri sorumlusu adresi de bu adres, mağazada herkese açık yayından önce
+  e-posta açılmış olmalı.
+- Kayıt şirketinin kendi e-posta yönlendirmesine ait eski MX kayıtları
+  varsa hizmeti kurarken sil; MX olarak yalnız seçtiğin hizmetinkiler
+  kalsın.
 
-### Zoho bölgen hangisi? (.eu mu .com mu)
+### 5A. Zoho Mail seçersen
+
+#### Zoho bölgen hangisi? (.eu mu .com mu)
 
 Kayıt değerleri Zoho hesabının veri merkezine göre değişir:
 
@@ -127,7 +140,7 @@ Kayıt değerleri Zoho hesabının veri merkezine göre değişir:
   Email Configuration** (MX, SPF, DKIM sekmeleri). Aşağıdaki tablo `.eu`
   içindir; panelde farklı bir değer görürsen paneldekini kullan.
 
-### Zoho kayıtları (AB bölgesi örneği)
+#### Zoho kayıtları (AB bölgesi örneği)
 
 | Tür | Ad (Host) | Değer | Öncelik | Not |
 |---|---|---|---|---|
@@ -151,10 +164,29 @@ Kayıt değerleri Zoho hesabının veri merkezine göre değişir:
   uzun TXT değerini parçalara böler; bu normaldir.
 - Kayıt şirketinin kendi e-posta yönlendirmesine ait eski MX kayıtları
   varsa sil; MX olarak yalnız Zoho'nunkiler kalsın.
+
+### 5B. Google Workspace seçersen
+
+Kesin değerler: **Google Admin konsolu → Hesap → Alanlar → Alanları
+yönet** ve kurulum sihirbazı. Bugünkü değerler:
+
+| Tür | Ad (Host) | Değer | Öncelik | Not |
+|---|---|---|---|---|
+| TXT | `@` | `google-site-verification=<Google'ın verdiği kod>` | – | Alan adı doğrulaması |
+| MX | `@` | `smtp.google.com` | 1 | Tek MX yeterli (yeni hesaplar) |
+| TXT | `@` | `v=spf1 include:_spf.google.com ~all` | – | Tek SPF kaydı |
+| TXT | `google._domainkey` | `v=DKIM1; k=rsa; p=<Admin konsolunun ürettiği anahtar>` | – | Admin → Uygulamalar → Gmail → E-postanın kimliğini doğrula |
+
+- Eski kurulum belgeleri beş MX (`aspmx.l.google.com` …) gösterir; ikisi
+  de çalışır, panel ne diyorsa onu kullan.
+- DKIM anahtarı Admin konsolunda **Yeni kayıt oluştur** ile üretilir; DNS'e
+  girdikten sonra konsolda **Kimlik doğrulamayı başlat**.
+
+### Her iki hizmette
+
 - (İsteğe bağlı, sonra) DMARC: `TXT _dmarc "v=DMARC1; p=none; rua=mailto:info@ciftci365.com"`.
   Alt adda durur, siteyle ilgisi yoktur.
-
-Uygulamanın doğrulama e-postalarını gönderen Resend (`noreply@ciftci365.com`)
+- Uygulamanın doğrulama e-postalarını gönderen Resend (`noreply@ciftci365.com`)
 de DNS kaydı ister; Resend'in kayıtları da alt adlardadır (Resend
 panelinde gösterilen `resend._domainkey` ve `send` adları). Kök alan
 adındaki tek SPF kaydına dokunmaz. Değerleri Resend panelinden al.
@@ -172,32 +204,30 @@ adındaki tek SPF kaydına dokunmaz. Değerleri Resend panelinden al.
 
 ## 7. Bütün kayıtlar (son hali)
 
-`ciftci365.com` için panelde olması gereken kayıtların tamamı (Zoho AB
-bölgesi; Resend kayıtları Resend panelindeki gibi ayrıca):
+**Şimdi girilecekler (site):**
 
-| Tür | Ad (Host) | Değer | Öncelik | Amaç |
-|---|---|---|---|---|
-| A | `@` | `185.199.108.153` | – | Site (GitHub Pages) |
-| A | `@` | `185.199.109.153` | – | Site |
-| A | `@` | `185.199.110.153` | – | Site |
-| A | `@` | `185.199.111.153` | – | Site |
-| AAAA | `@` | `2606:50c0:8000::153` | – | Site (IPv6) |
-| AAAA | `@` | `2606:50c0:8001::153` | – | Site (IPv6) |
-| AAAA | `@` | `2606:50c0:8002::153` | – | Site (IPv6) |
-| AAAA | `@` | `2606:50c0:8003::153` | – | Site (IPv6) |
-| CNAME | `www` | `KULLANICI_ADI.github.io` | – | Site, www |
-| TXT | `_github-pages-challenge-KULLANICI_ADI` | `<GitHub kodu>` | – | GitHub alan adı doğrulaması |
-| MX | `@` | `mx.zoho.eu` | 10 | E-posta (Zoho) |
-| MX | `@` | `mx2.zoho.eu` | 20 | E-posta |
-| MX | `@` | `mx3.zoho.eu` | 50 | E-posta |
-| TXT | `@` | `v=spf1 include:zoho.eu ~all` | – | SPF (kök alan adında TEK) |
-| TXT | `zmail._domainkey` | `v=DKIM1; k=rsa; p=<anahtar>` | – | DKIM (Zoho) |
-| TXT | `@` | `zoho-verification=zb<sayı>.zmverify.zoho.eu` | – | Zoho doğrulaması (ya da aşağıdaki CNAME) |
-| CNAME | `zb<sayı>` | `zmverify.zoho.eu` | – | Zoho doğrulaması (TXT yerine) |
+| Tür | Ad (Host) | Değer | Amaç |
+|---|---|---|---|
+| A | `@` | `185.199.108.153` | Site (GitHub Pages) |
+| A | `@` | `185.199.109.153` | Site |
+| A | `@` | `185.199.110.153` | Site |
+| A | `@` | `185.199.111.153` | Site |
+| AAAA | `@` | `2606:50c0:8000::153` | Site (IPv6) |
+| AAAA | `@` | `2606:50c0:8001::153` | Site (IPv6) |
+| AAAA | `@` | `2606:50c0:8002::153` | Site (IPv6) |
+| AAAA | `@` | `2606:50c0:8003::153` | Site (IPv6) |
+| CNAME | `www` | `KULLANICI_ADI.github.io` | Site, www |
+| TXT | `_github-pages-challenge-KULLANICI_ADI` | `<GitHub kodu>` | GitHub alan adı doğrulaması |
+
+**E-posta hizmeti seçilince eklenecekler (adım 5A ya da 5B, yalnız biri):**
+doğrulama TXT'si (ya da Zoho'da CNAME), MX kayıtları, kök alan adında TEK
+SPF TXT'si, DKIM TXT'si (alt adda). Resend kayıtları Resend panelindeki
+gibi (alt adlarda).
 
 Olmaması gerekenler: kök alan adında CNAME/ALIAS ya da URL yönlendirmesi;
 ikinci bir `v=spf1` TXT kaydı; `www` adında CNAME'den başka kayıt; kayıt
-şirketinin park sayfası A kayıtları ve eski MX kayıtları.
+şirketinin park sayfası A kayıtları; e-posta hizmeti kurulunca eski MX
+kayıtları.
 
 ## 8. Doğrulama (Mac'te Terminal)
 
@@ -218,20 +248,22 @@ dig _github-pages-challenge-KULLANICI_ADI.ciftci365.com TXT +short
 dig ciftci365.com CNAME +short
 # beklenen: BOŞ (kök alan adında CNAME olmamalı)
 
-# E-posta
+# E-posta (hizmet kurulduktan sonra)
 dig ciftci365.com MX +short
-# beklenen: 10 mx.zoho.eu. / 20 mx2.zoho.eu. / 50 mx3.zoho.eu.
+# Zoho: 10 mx.zoho.eu. / 20 mx2.zoho.eu. / 50 mx3.zoho.eu.
+# Google: 1 smtp.google.com.
 
 dig ciftci365.com TXT +short
-# beklenen: "v=spf1 include:zoho.eu ~all" (yalnız BİR v=spf1 satırı)
-#           ve varsa "zoho-verification=…"
+# yalnız BİR v=spf1 satırı (include:zoho.eu ya da include:_spf.google.com)
+# ve varsa doğrulama satırı
 
-dig zmail._domainkey.ciftci365.com TXT +short
+dig zmail._domainkey.ciftci365.com TXT +short    # Zoho
+dig google._domainkey.ciftci365.com TXT +short   # Google
 # beklenen: "v=DKIM1; k=rsa; p=…"
 
 # Önbellekten bağımsız, genel DNS sunucularına sor:
 dig @1.1.1.1 ciftci365.com A +short
-dig @8.8.8.8 ciftci365.com MX +short
+dig @8.8.8.8 ciftci365.com A +short
 
 # Site ve yönlendirmeler (HTTPS açıldıktan sonra):
 curl -sI http://ciftci365.com | head -n 5        # 301 → https://ciftci365.com/
@@ -239,9 +271,10 @@ curl -sI https://www.ciftci365.com | head -n 5   # 301 → https://ciftci365.com
 curl -sI https://ciftci365.com/hesap-silme.html | head -n 1   # HTTP/2 200
 ```
 
-E-posta denemesi: başka bir adresten `info@ciftci365.com`'a yaz, Zoho'da
-geldiğini gör; Zoho'dan Gmail'e yaz, Gmail'de mesaj → "Orijinali göster"de
-`SPF: PASS` ve `DKIM: PASS` görünmeli.
+E-posta denemesi (hizmet kurulunca): başka bir adresten
+`info@ciftci365.com`'a yaz, gelen kutusunda gör; oradan bir Gmail adresine
+yaz, Gmail'de mesaj → "Orijinali göster"de `SPF: PASS` ve `DKIM: PASS`
+görünmeli.
 
 ## 9. Ne kadar sürer?
 
@@ -257,7 +290,7 @@ geldiğini gör; Zoho'dan Gmail'e yaz, Gmail'de mesaj → "Orijinali göster"de
 1. Alan adının ad sunucularını (nameserver) kayıt şirketinde Cloudflare'in
    verdiği iki adla değiştir (Cloudflare → Add a site → ücretsiz plan).
    Kök alan adını Cloudflare Pages'e bağlamak için bu gerekir. Taşımadan
-   önce Zoho (MX, SPF, DKIM, doğrulama) ve Resend kayıtlarının Cloudflare'e
+   önce e-posta (MX, SPF, DKIM, doğrulama) ve Resend kayıtlarının Cloudflare'e
    aktarıldığını kontrol et; yoksa e-posta durur.
 2. Cloudflare → Workers & Pages → Create → Pages → bu repoyu bağla (derleme
    komutu boş, çıktı klasörü `/`).

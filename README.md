@@ -99,7 +99,7 @@ bir iki dakikada yayınlar.
 - **Destek e-posta adresi:** `kullanim-kosullari.html` bölüm 9 ve
   `destek.html`'de "Destek e-posta adresi yakında burada" yazıyor. Hazır
   değişiklik `destek-eposta` dalında (`info@ciftci365.com`, `mailto:`
-  bağlantısı); Zoho Mail kurulup adres çalışınca o dal `main`'e alınır.
+  bağlantısı); e-posta hizmeti (Zoho Mail ya da Google Workspace, karar sonra) kurulup adres çalışınca o dal `main`'e alınır.
   Veri sorumlusu iletişimi (`gizlilik.html` bölüm 1 ve 10, `hesap-silme.html`
   bölüm 7) şimdiden `info@ciftci365.com`.
 - **Mağaza bağlantıları:** `index.html`'deki "Yakında" düğmeleri (iki yer).
