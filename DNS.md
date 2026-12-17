@@ -1,41 +1,67 @@
-# ciftci365.com DNS ayarları (GitHub Pages)
+# ciftci365.com DNS ayarları (GitHub Pages + Zoho Mail)
 
-Bu adımları alan adını aldığın firmanın (kayıt şirketi) DNS panelinde sen
-yaparsın. Aşağıda `KULLANICI_ADIN` gördüğün yere kendi GitHub kullanıcı adını
-yaz (örnek: `ornekkullanici.github.io`).
+Bu belge yalnız `ciftci365.com` (kök alan adı, "apex") ve
+`www.ciftci365.com` içindir. Kayıtları alan adını aldığın firmanın (kayıt
+şirketi) DNS panelinde sen girersin; bu repodan hiçbir şey otomatik değişmez.
 
-Sıra önemli: önce GitHub'da Pages'i aç ve özel alan adını gir (README,
-"Yayınlama" adım 1–3), sonra DNS kayıtlarını ekle. Böylece başkasının alan
-adını senin adına bağlaması mümkün olmaz.
+**Yer tutucular:**
 
-## 0. (Önerilir) Alan adını GitHub hesabında doğrula
+- `KULLANICI_ADI`: GitHub kullanıcı adın (siteyi yayınlayan hesap). Örnek:
+  kullanıcı adın `ornekkullanici` ise `KULLANICI_ADI.github.io` →
+  `ornekkullanici.github.io`. Repo adı (`ciftci365-site`) hiçbir DNS kaydına
+  yazılmaz.
+- `<…>` ile gösterilen değerler (doğrulama kodları, DKIM anahtarı) GitHub ya
+  da Zoho panelinin sana gösterdiği değerlerdir; birebir kopyala.
 
-Bu adım, repo silinse bile alan adının başka bir GitHub hesabına
-bağlanamamasını sağlar.
+**Sıra önemli:** önce GitHub'da alan adını doğrula ve Pages'te özel alan
+adını gir (adım 1–2), sonra site kayıtlarını ekle (adım 3–4). Böylece başka
+biri senin alan adını kendi GitHub sayfasına bağlayamaz.
 
-1. GitHub → sağ üstte profil → **Settings → Pages** (hesap ayarları, repo
-   değil) → **Add a domain** → `ciftci365.com`.
-2. GitHub sana bir **TXT** kaydı gösterir. Örnek biçim:
+Paneller arasında yazım farkı: kök alan adı çoğu panelde `@` diye yazılır;
+bazılarında ad kutusu boş bırakılır ya da `ciftci365.com` yazılır. Alt
+alan adlarında yalnız sol parça yazılır (`www`, `zmail._domainkey`); panel
+sonuna alan adını kendisi ekler. Panel kendisi eklemiyorsa ve tam ad
+istiyorsa `www.ciftci365.com` gibi yaz.
+
+---
+
+## 1. GitHub'da alan adını doğrula (önerilir)
+
+Doğrulama, repo silinse ya da Pages kapansa bile `ciftci365.com`'un başka
+bir GitHub hesabına bağlanamamasını sağlar ("alan adı ele geçirme" önlemi).
+
+1. GitHub → sağ üstte profil resmi → **Settings** (hesap ayarları, repo
+   ayarları değil) → sol menüde **Pages** → **Add a domain** →
+   `ciftci365.com` → **Add domain**.
+2. GitHub bir TXT kaydı gösterir:
 
    | Tür | Ad (Host) | Değer |
    |---|---|---|
-   | TXT | `_github-pages-challenge-KULLANICI_ADIN` | GitHub'ın gösterdiği kod |
+   | TXT | `_github-pages-challenge-KULLANICI_ADI` | `<GitHub'ın gösterdiği kod>` |
 
-3. Kaydı ekle, birkaç dakika sonra GitHub'da **Verify**'a bas.
+   Ad, kök alan adının altında bir alt addır
+   (`_github-pages-challenge-KULLANICI_ADI.ciftci365.com`); kök alan
+   adındaki SPF kaydıyla karışmaz.
+3. Kaydı ekle; birkaç dakika sonra GitHub'da **Verify**'a bas. Doğrulandıktan
+   sonra bu TXT kaydını **silme** (GitHub ara ara yeniden bakar).
 
-## 1. Eski kayıtları temizle
+## 2. Repo ayarları (Pages)
 
-`ciftci365.com` (panelde çoğu zaman `@` diye görünür) ve `www` için varsa
-şunları sil: firmanın "park sayfası" A kayıtları, "URL yönlendirme /
-forwarding" ayarları, başka bir yere giden CNAME. Aynı ad için çakışan kayıt
-kalırsa sertifika alınamaz.
+Repo → **Settings → Pages**:
 
-E-posta için MX ya da TXT (SPF, DKIM) kayıtların varsa **silme**; onlar
-siteyle çakışmaz.
+1. **Build and deployment → Source:** "Deploy from a branch".
+   **Branch:** `main`, klasör `/ (root)` → **Save**.
+2. **Custom domain:** `ciftci365.com` yaz → **Save**. (Repodaki `CNAME`
+   dosyasında zaten `ciftci365.com` yazıyor; kutu kendiliğinden dolabilir.)
+   `www.ciftci365.com` yazma: kök alan adı yazılınca GitHub `www`'yu
+   kendisi köke yönlendirir.
+3. DNS kayıtları (adım 3–4) yayılınca aynı sayfada "DNS check successful"
+   görünür. Sertifika hazırlanınca **Enforce HTTPS** kutusu açılır:
+   işaretle (adım 6).
 
-## 2. Kök alan adı: `ciftci365.com`
+## 3. Kök alan adı `ciftci365.com`: A ve AAAA
 
-Dört **A** kaydı (IPv4) ekle:
+Dört **A** kaydı (IPv4), hepsi aynı ada:
 
 | Tür | Ad (Host) | Değer | TTL |
 |---|---|---|---|
@@ -44,75 +70,185 @@ Dört **A** kaydı (IPv4) ekle:
 | A | `@` | `185.199.110.153` | 3600 |
 | A | `@` | `185.199.111.153` | 3600 |
 
-Panel IPv6 destekliyorsa dört **AAAA** kaydı da ekle:
+Panel IPv6 destekliyorsa dört **AAAA** kaydı da ekle (önerilir):
 
-| Tür | Ad (Host) | Değer |
-|---|---|---|
-| AAAA | `@` | `2606:50c0:8000::153` |
-| AAAA | `@` | `2606:50c0:8001::153` |
-| AAAA | `@` | `2606:50c0:8002::153` |
-| AAAA | `@` | `2606:50c0:8003::153` |
+| Tür | Ad (Host) | Değer | TTL |
+|---|---|---|---|
+| AAAA | `@` | `2606:50c0:8000::153` | 3600 |
+| AAAA | `@` | `2606:50c0:8001::153` | 3600 |
+| AAAA | `@` | `2606:50c0:8002::153` | 3600 |
+| AAAA | `@` | `2606:50c0:8003::153` | 3600 |
 
-Bazı panellerde `@` yerine ad kutusu boş bırakılır ya da `ciftci365.com`
-yazılır.
+**Kök alan adına CNAME, ALIAS ya da "URL yönlendirme / forwarding"
+ekleme.** Kök alan adındaki bir CNAME, aynı addaki bütün öteki kayıtları
+(MX, TXT) geçersiz kılar ve e-postayı bozar. Kayıt şirketinin "park sayfası"
+A kayıtları ya da yönlendirme ayarı varsa kaldır; yalnız yukarıdaki dört A
+(ve dört AAAA) kalsın.
 
-## 3. `www.ciftci365.com`
+## 4. `www.ciftci365.com`: CNAME
 
-| Tür | Ad (Host) | Değer |
-|---|---|---|
-| CNAME | `www` | `KULLANICI_ADIN.github.io` |
+| Tür | Ad (Host) | Değer | TTL |
+|---|---|---|---|
+| CNAME | `www` | `KULLANICI_ADI.github.io` | 3600 |
 
-Değere repo adı eklenmez (`…github.io/ciftci365-site` değil). Panel sonda
-nokta isterse `KULLANICI_ADIN.github.io.` yaz.
+- Değere repo adı eklenmez (`KULLANICI_ADI.github.io/ciftci365-site`
+  değil).
+- Panel sonda nokta isterse `KULLANICI_ADI.github.io.` yaz.
+- `www` adında başka kayıt (A, TXT, eski CNAME) kalmasın: CNAME olan bir
+  adda başka kayıt bulunamaz.
+- GitHub, `www` ile gelenleri `https://ciftci365.com`'a yönlendirir.
 
-GitHub, `www` ile gelenleri kendiliğinden `https://ciftci365.com`'a
-yönlendirir (repodaki `CNAME` dosyasında `ciftci365.com` yazdığı için).
+## 5. Zoho Mail kayıtları ve GitHub Pages ile birlikte yaşamaları
 
-## 4. CAA kaydı varsa
+`info@ciftci365.com` Zoho Mail'de açılacak. Zoho'nun istediği kayıtlar
+GitHub Pages kayıtlarıyla **çakışmaz**:
 
-Panelde **CAA** kaydı yoksa bir şey yapma. Varsa Let's Encrypt'e izin ver:
+- Kök alan adında **A/AAAA (site)** ile **MX ve TXT (e-posta)** aynı anda
+  bulunabilir; DNS bunu destekler. Tarayıcı A/AAAA'ya, posta sunucuları
+  MX'e bakar.
+- DKIM ve Zoho doğrulaması (CNAME seçilirse) **alt adlarda** durur
+  (`zmail._domainkey`, `zb…`); site kayıtlarına dokunmaz.
+- Tek çakışma kök alan adına CNAME eklemek olurdu (adım 3: ekleme).
+- Kök alan adında **yalnız bir SPF kaydı** (`v=spf1` ile başlayan TXT)
+  olabilir. İkinci bir `v=spf1` kaydı eklenirse ikisi de geçersiz sayılır.
+  Kök alan adından başka bir hizmet de posta gönderecekse onun `include:`'u
+  aynı kayda eklenir (örnek: `v=spf1 include:zoho.eu include:ornek.com ~all`).
+  SPF olmayan öteki TXT kayıtları (Zoho doğrulaması, başka doğrulamalar)
+  kök alan adında yan yana durabilir.
 
-| Tür | Ad | Değer |
-|---|---|---|
-| CAA | `@` | `0 issue "letsencrypt.org"` |
+### Zoho bölgen hangisi? (.eu mu .com mu)
 
-## 5. HTTPS'i zorunlu yap
+Kayıt değerleri Zoho hesabının veri merkezine göre değişir:
 
-1. Repo → **Settings → Pages**. "Custom domain" altında yeşil "DNS check
+- Zoho'ya girdiğin adres `mail.zoho.eu` / `mailadmin.zoho.eu` ise **AB
+  (.eu)**; `mail.zoho.com` ise **ABD (.com)**. (Türkiye'den açılan hesaplar
+  çoğu zaman `.eu` olur, ama adres çubuğuna bak.)
+- Kesin değerler: **Zoho Mail Admin Console → Domains → ciftci365.com →
+  Email Configuration** (MX, SPF, DKIM sekmeleri). Aşağıdaki tablo `.eu`
+  içindir; panelde farklı bir değer görürsen paneldekini kullan.
+
+### Zoho kayıtları (AB bölgesi örneği)
+
+| Tür | Ad (Host) | Değer | Öncelik | Not |
+|---|---|---|---|---|
+| TXT | `@` | `zoho-verification=zb<sayı>.zmverify.zoho.eu` | – | Alan adı doğrulaması, yol 1 |
+| CNAME | `zb<sayı>` | `zmverify.zoho.eu` | – | Alan adı doğrulaması, yol 2 (TXT yerine) |
+| MX | `@` | `mx.zoho.eu` | 10 | |
+| MX | `@` | `mx2.zoho.eu` | 20 | |
+| MX | `@` | `mx3.zoho.eu` | 50 | |
+| TXT | `@` | `v=spf1 include:zoho.eu ~all` | – | Tek SPF kaydı |
+| TXT | `zmail._domainkey` | `v=DKIM1; k=rsa; p=<Zoho'nun verdiği anahtar>` | – | Seçici adı Zoho'da sen seçersin |
+
+- **Doğrulama:** Zoho iki yoldan birini ister: kök alan adına TXT ya da
+  `zb<sayı>` alt adına CNAME. Birini seç; `<sayı>` Zoho'nun gösterdiğidir.
+  Doğrulandıktan sonra kayıt kalabilir, zararı yok.
+- **ABD (.com) bölgesinde** MX değerleri `mx.zoho.com`, `mx2.zoho.com`,
+  `mx3.zoho.com`; SPF `include:zoho.com` (ya da panelin gösterdiği değer);
+  doğrulama `zmverify.zoho.com` olur.
+- **DKIM:** Zoho Admin → Email Configuration → DKIM → **Add** → seçici adı
+  (örnek `zmail`) → Zoho uzun bir `p=` anahtarı üretir. Kaydı ekle, Zoho'da
+  **Verify** ve ardından DKIM'i etkinleştir. Bazı paneller 255 karakterden
+  uzun TXT değerini parçalara böler; bu normaldir.
+- Kayıt şirketinin kendi e-posta yönlendirmesine ait eski MX kayıtları
+  varsa sil; MX olarak yalnız Zoho'nunkiler kalsın.
+- (İsteğe bağlı, sonra) DMARC: `TXT _dmarc "v=DMARC1; p=none; rua=mailto:info@ciftci365.com"`.
+  Alt adda durur, siteyle ilgisi yoktur.
+
+Uygulamanın doğrulama e-postalarını gönderen Resend (`noreply@ciftci365.com`)
+de DNS kaydı ister; Resend'in kayıtları da alt adlardadır (Resend
+panelinde gösterilen `resend._domainkey` ve `send` adları). Kök alan
+adındaki tek SPF kaydına dokunmaz. Değerleri Resend panelinden al.
+
+## 6. HTTPS'i zorunlu yap
+
+1. Repo → **Settings → Pages**. "Custom domain" altında "DNS check
    successful" görünene kadar bekle.
-2. Sertifika hazırlanınca (çoğu zaman 15 dakika–1 saat; en çok 24 saat)
+2. Sertifika hazırlanınca (çoğu zaman 15 dakika–1 saat, en çok 24 saat)
    **Enforce HTTPS** kutusu açılır: işaretle.
-3. Kutu gri kalıyorsa: Custom domain kutusunu boşaltıp Save, sonra yeniden
-   `ciftci365.com` yazıp Save. Bu sertifika isteğini yeniler.
+3. Kutu gri kalıyorsa: Custom domain kutusunu boşaltıp **Save**, sonra
+   yeniden `ciftci365.com` yazıp **Save**. Bu sertifika isteğini yeniler.
+4. Panelde **CAA** kaydı varsa Let's Encrypt'e izin vermeli:
+   `CAA @ 0 issue "letsencrypt.org"`. CAA kaydı hiç yoksa bir şey yapma.
 
-## 6. Doğrulama (Mac'te Terminal)
+## 7. Bütün kayıtlar (son hali)
+
+`ciftci365.com` için panelde olması gereken kayıtların tamamı (Zoho AB
+bölgesi; Resend kayıtları Resend panelindeki gibi ayrıca):
+
+| Tür | Ad (Host) | Değer | Öncelik | Amaç |
+|---|---|---|---|---|
+| A | `@` | `185.199.108.153` | – | Site (GitHub Pages) |
+| A | `@` | `185.199.109.153` | – | Site |
+| A | `@` | `185.199.110.153` | – | Site |
+| A | `@` | `185.199.111.153` | – | Site |
+| AAAA | `@` | `2606:50c0:8000::153` | – | Site (IPv6) |
+| AAAA | `@` | `2606:50c0:8001::153` | – | Site (IPv6) |
+| AAAA | `@` | `2606:50c0:8002::153` | – | Site (IPv6) |
+| AAAA | `@` | `2606:50c0:8003::153` | – | Site (IPv6) |
+| CNAME | `www` | `KULLANICI_ADI.github.io` | – | Site, www |
+| TXT | `_github-pages-challenge-KULLANICI_ADI` | `<GitHub kodu>` | – | GitHub alan adı doğrulaması |
+| MX | `@` | `mx.zoho.eu` | 10 | E-posta (Zoho) |
+| MX | `@` | `mx2.zoho.eu` | 20 | E-posta |
+| MX | `@` | `mx3.zoho.eu` | 50 | E-posta |
+| TXT | `@` | `v=spf1 include:zoho.eu ~all` | – | SPF (kök alan adında TEK) |
+| TXT | `zmail._domainkey` | `v=DKIM1; k=rsa; p=<anahtar>` | – | DKIM (Zoho) |
+| TXT | `@` | `zoho-verification=zb<sayı>.zmverify.zoho.eu` | – | Zoho doğrulaması (ya da aşağıdaki CNAME) |
+| CNAME | `zb<sayı>` | `zmverify.zoho.eu` | – | Zoho doğrulaması (TXT yerine) |
+
+Olmaması gerekenler: kök alan adında CNAME/ALIAS ya da URL yönlendirmesi;
+ikinci bir `v=spf1` TXT kaydı; `www` adında CNAME'den başka kayıt; kayıt
+şirketinin park sayfası A kayıtları ve eski MX kayıtları.
+
+## 8. Doğrulama (Mac'te Terminal)
 
 ```sh
+# Site
 dig ciftci365.com A +short
 # beklenen: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
 
 dig ciftci365.com AAAA +short
-# beklenen: 2606:50c0:8000::153 … 8003::153 (eklediysen)
+# beklenen: 2606:50c0:8000::153 … 2606:50c0:8003::153
 
 dig www.ciftci365.com CNAME +short
-# beklenen: KULLANICI_ADIN.github.io.
+# beklenen: KULLANICI_ADI.github.io.
 
-# Belirli bir genel DNS sunucusuna sormak için (önbellekten bağımsız):
+dig _github-pages-challenge-KULLANICI_ADI.ciftci365.com TXT +short
+# beklenen: GitHub'ın verdiği kod
+
+dig ciftci365.com CNAME +short
+# beklenen: BOŞ (kök alan adında CNAME olmamalı)
+
+# E-posta
+dig ciftci365.com MX +short
+# beklenen: 10 mx.zoho.eu. / 20 mx2.zoho.eu. / 50 mx3.zoho.eu.
+
+dig ciftci365.com TXT +short
+# beklenen: "v=spf1 include:zoho.eu ~all" (yalnız BİR v=spf1 satırı)
+#           ve varsa "zoho-verification=…"
+
+dig zmail._domainkey.ciftci365.com TXT +short
+# beklenen: "v=DKIM1; k=rsa; p=…"
+
+# Önbellekten bağımsız, genel DNS sunucularına sor:
 dig @1.1.1.1 ciftci365.com A +short
-dig @8.8.8.8 www.ciftci365.com CNAME +short
+dig @8.8.8.8 ciftci365.com MX +short
 
-# Site ve yönlendirmeler:
+# Site ve yönlendirmeler (HTTPS açıldıktan sonra):
 curl -sI http://ciftci365.com | head -n 5        # 301 → https://ciftci365.com/
 curl -sI https://www.ciftci365.com | head -n 5   # 301 → https://ciftci365.com/
 curl -sI https://ciftci365.com/hesap-silme.html | head -n 1   # HTTP/2 200
 ```
 
-## 7. Ne kadar sürer?
+E-posta denemesi: başka bir adresten `info@ciftci365.com`'a yaz, Zoho'da
+geldiğini gör; Zoho'dan Gmail'e yaz, Gmail'de mesaj → "Orijinali göster"de
+`SPF: PASS` ve `DKIM: PASS` görünmeli.
 
-- Yeni kayıtlar genellikle **birkaç dakika–birkaç saat** içinde görünür.
-  Eski kayıtların TTL'i uzunsa (ör. 86400 = 1 gün) değişiklik o süre kadar
-  gecikebilir; nadiren **48 saate** kadar.
-- Sertifika DNS doğrulandıktan sonra hazırlanır (bkz. adım 5).
+## 9. Ne kadar sürer?
+
+- Yeni kayıtlar genellikle birkaç dakika–birkaç saat içinde görünür. Eski
+  kayıtların TTL'i uzunsa (ör. 86400 = 1 gün) değişiklik o kadar gecikebilir;
+  nadiren 48 saate kadar.
+- Sertifika DNS doğrulandıktan sonra hazırlanır (adım 6).
 - Kendi bilgisayarında eski sonucu görüyorsan önbelleği temizle:
   `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder`
 
@@ -120,11 +256,14 @@ curl -sI https://ciftci365.com/hesap-silme.html | head -n 1   # HTTP/2 200
 
 1. Alan adının ad sunucularını (nameserver) kayıt şirketinde Cloudflare'in
    verdiği iki adla değiştir (Cloudflare → Add a site → ücretsiz plan).
-   Kök alan adını Cloudflare Pages'e bağlamak için bu gerekir.
+   Kök alan adını Cloudflare Pages'e bağlamak için bu gerekir. Taşımadan
+   önce Zoho (MX, SPF, DKIM, doğrulama) ve Resend kayıtlarının Cloudflare'e
+   aktarıldığını kontrol et; yoksa e-posta durur.
 2. Cloudflare → Workers & Pages → Create → Pages → bu repoyu bağla (derleme
    komutu boş, çıktı klasörü `/`).
 3. Proje → **Custom domains** → `ciftci365.com` ve `www.ciftci365.com` ekle;
    Cloudflare DNS kayıtlarını kendisi oluşturur ve HTTPS'i kendisi açar.
+   Bu durumda adım 3–4'teki GitHub A/AAAA/CNAME kayıtları girilmez.
 4. SSL/TLS → **Always Use HTTPS** açık. **Web Analytics kapalı kalmalı**
    (site izleme yapmıyor diyor).
 5. Repodaki `CNAME` dosyası Cloudflare'de gereksizdir; gizlilik
