@@ -96,7 +96,7 @@
       <tbody>
         <tr><td data-etiket="Bilgi">Ad, soyad, kullanıcı adı</td><td data-etiket="Amaç">Uygulamaya giriş, seni ekranda tanımak, aynı telefondaki hesapları ayrı tutmak</td><td data-etiket="Nerede">Telefonda</td></tr>
         <tr><td data-etiket="Bilgi">Şifre</td><td data-etiket="Amaç">Giriş. Düz metin olarak saklanmaz: rastgele bir tuz eklenerek yavaş ve geri döndürülemez bir yöntemle (PBKDF2-HMAC-SHA256) özetlenir; yalnızca bu özet saklanır. Uygulamanın eski sürümünde kaydedilmiş (tuzsuz) özet, şifreni bir sonraki girişinde bu yönteme geçirilir.</td><td data-etiket="Nerede">Telefonda</td></tr>
-        <tr><td data-etiket="Bilgi">Güvenlik sorusu ve cevabı</td><td data-etiket="Amaç">Şifreni unutursan sıfırlayabilmen için. Cevap da şifre gibi tuzlu ve yavaş bir özet (PBKDF2-HMAC-SHA256) olarak saklanır; eski sürümde kaydedilmiş cevap, bir sonraki kullanışında bu yönteme geçirilir.</td><td data-etiket="Nerede">Telefonda</td></tr>
+        <tr><td data-etiket="Bilgi">Güvenlik sorusu ve cevabı</td><td data-etiket="Amaç">Şifreni unutursan sıfırlayabilmen için. Cevap da şifre gibi tuzlu ve yavaş bir özet (PBKDF2-HMAC-SHA256) olarak saklanır; eski sürümde kaydedilmiş cevap, bir sonraki kullanışında bu yönteme geçirilir. Cevabın eski yöntemle kaydedildiyse girişten sonra cevabını bir kez yeniden yazman istenir; "Sonra" dersen bir daha sorulmaz.</td><td data-etiket="Nerede">Telefonda</td></tr>
         <tr><td data-etiket="Bilgi">Şehir / ilçe (isteğe bağlı)</td><td data-etiket="Amaç">Hava durumu konumunu ayarlamak</td><td data-etiket="Nerede">Telefonda; ad, konumu bulmak için Open-Meteo'ya gönderilir (bölüm 4)</td></tr>
         <tr><td data-etiket="Bilgi">E-posta ve telefon (isteğe bağlı)</td><td data-etiket="Amaç">Yalnızca kendi kaydında durur; sana mesaj göndermek için kullanılmaz</td><td data-etiket="Nerede">Telefonda</td></tr>
         <tr><td data-etiket="Bilgi">Tarım kayıtların: tarlalar, gider, gelir, satış, alacak, tahsilat, depo, ekip, yövmiye, araç, görev</td><td data-etiket="Amaç">Maliyet, kâr, verim ve alacak hesapları, raporlar, hatırlatmalar</td><td data-etiket="Nerede">Telefonda</td></tr>
@@ -165,7 +165,7 @@
   <h2 id="saklama">9. Saklama ve silme</h2>
   <ul>
     <li>Kayıtların, sen silene kadar telefonunda kalır.</li>
-    <li>Tek tek sildiğin kayıtlar ve <span class="yol">Ayarlar → Verileri Sıfırla</span> ile silinenler ekrandan ve hesaplardan kalkar, ama telefondaki veritabanında "silindi" işaretiyle durur. Verileri Sıfırla taranan fatura dosyalarını ve aldığın yedekleri silmez.</li>
+    <li>Tek tek sildiğin kayıtlar ve <span class="yol">Ayarlar → Verileri Sıfırla</span> ile silinenler ekrandan ve hesaplardan kalkar, ama telefondaki veritabanında "silindi" işaretiyle durur. Verileri Sıfırla bu hesabın taranan fatura dosyalarını telefondan siler (aynı telefondaki başka bir hesabın da kullandığı dosya kalır); hesabını ve aldığın yedekleri silmez.</li>
     <li><span class="yol">Ayarlar → Hesabı Sil</span> hesabını, ona ait bütün kayıtları (silindi işaretli olanlar dahil), taranan faturaları ve bu telefondaki yedeklerden yalnızca bu hesaba ait olduğu doğrulananları kalıcı olarak siler. Başka bir hesabın kaydını da içeren, okunamayan ya da uygulamanın eski bir sürümünde alınmış (hesap kimliği taşımayan) yedekler silinmez; onları <span class="yol">Diğer → Yedek</span>'ten elle silebilirsin.</li>
     <li>Uygulamayı telefondan kaldırmak, telefondaki bütün hesapları, kayıtları ve yedekleri siler.</li>
   </ul>
