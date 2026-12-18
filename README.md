@@ -105,10 +105,18 @@ bir iki dakikada yayınlar.
 - **Mağaza bağlantıları:** `index.html`'deki "Yakında" düğmeleri (iki yer).
   Apple ve Google'ın resmî rozetlerini kullanacaksan kendi sitelerindeki
   kurallara göre indirip `assets/img/` altına koy (dışarıdan yükleme yok).
-- **Hukuk incelemesi:** metinler avukat incelemesinden sonra güncellenecek;
-  güncellenince "Yürürlük tarihi", "Son güncelleme" ve `sitemap.xml`'deki
-  `lastmod` değişir. Metinler uygulamadaki `YasalMetinler` ile aynı
-  davranışı anlatmalı (Build 25'te eşitlendi).
+- **Uygulamayla birebir (Build 26'dan beri):** `gizlilik.html` ve
+  `kullanim-kosullari.html`'nin metni uygulamadaki `YasalMetinler.kvkkMetni`
+  ve `kosullarMetni` ile paragraf paragraf aynı; üstteki "Yürürlük tarihi" ve
+  "Metin sürümü … · Son güncelleme: …" satırları uygulamadaki sabitlerle
+  aynı. Bu iki sayfada metin değişirse uygulama metni de aynı committe
+  değişir (ya da tersi); denetim uygulama deposunda:
+  `python3 tool/yasal_metin_denetle.py ~/ciftci365-site` (fark 0 olmalı).
+  Metin sürümü, tarih ve `sitemap.xml` lastmod da güncellenir.
+  `destek-eposta` dalı `kullanim-kosullari.html` bölüm 9'u değiştirdiği için
+  main'e alınırken uygulama metni de güncellenmeli.
+- **Hukuk incelemesi:** metinler avukat incelemesinden sonra yukarıdaki
+  yolla (uygulama ve site birlikte) güncellenecek.
 - **Veri sorumlusu:** `gizlilik.html` bölüm 1: Yiğit Tokkacı,
   info@ciftci365.com. Açık adresin yazılması gerekip gerekmediği hukukçuya
   sorulacak.
