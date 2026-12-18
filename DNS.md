@@ -191,6 +191,48 @@ de DNS kaydı ister; Resend'in kayıtları da alt adlardadır (Resend
 panelinde gösterilen `resend._domainkey` ve `send` adları). Kök alan
 adındaki tek SPF kaydına dokunmaz. Değerleri Resend panelinden al.
 
+### 5C. Seçilen: ImprovMX yönlendirmesi (yayına kadar, 18 Aralık 2026)
+
+`info@ciftci365.com` → Gmail'e yönlendirme. Zoho ya da Google Workspace
+yayından sonra; o gün 5C'nin MX ve SPF'i onlarınkiyle değiştirilir.
+
+Önce ImprovMX'te hesap aç, alan adı olarak `ciftci365.com` ekle,
+`info` → Gmail adresin takma adını yaz (adres DNS'e girmez). Sonra kayıt
+şirketinde (İsimtescil):
+
+| Tür | Ad (Host) | Değer | Öncelik | Not |
+|---|---|---|---|---|
+| MX | `@` | `mx1.improvmx.com` | 10 | |
+| MX | `@` | `mx2.improvmx.com` | 20 | |
+| TXT | `@` | `v=spf1 include:spf.improvmx.com ~all` | | kök alandaki TEK SPF |
+| TXT | `_dmarc` | `v=DMARC1; p=none` | | TEK DMARC; sonra sıkılaştırılır |
+
+- **Kök alanda başka MX olmasın.** Bugün kök alanda MX yok (18 Aralık
+  kontrolü). İsimtescil'in kendi posta yönlendirmesi açıksa kapat.
+- **Tek SPF:** kök alanda bugün hiç TXT/SPF yok. Panelde otomatik bir
+  `v=spf1` satırı görürsen yenisini ekleme, onu yukarıdaki değerle
+  DEĞİŞTİR. İki `v=spf1` satırı ikisini de geçersiz kılar.
+- **Resend ile çakışma yok:** Resend'in MX'i ve SPF'i kök alanda değil,
+  `send` alt adındadır; DKIM'i `resend._domainkey` adındadır. Kök alandaki
+  SPF'e `amazonses.com` eklenmez. Resend `noreply@ciftci365.com`'u DKIM ile
+  imzaladığı için DMARC'tan geçer.
+- **DMARC `p=none`:** yalnız izleme, hiçbir postayı engellemez. Resend
+  kayıtları yayında ve doğrulanmışken birkaç hafta sonra
+  `p=quarantine` yapılabilir. İkinci bir `_dmarc` kaydı eklenmez.
+- ImprovMX DKIM kayıtları (`dkimprovmx1/2._domainkey`) yalnız ImprovMX
+  SMTP ile gönderim için (ücretli plan); yönlendirmede gerekmez.
+- Gmail'den "info@ adına gönder" (smtp.gmail.com, uygulama şifresi)
+  ImprovMX'e göre SPF/DKIM'siz kalır, bazı sunucular reddedebilir;
+  destek yanıtlarını şimdilik Gmail adresinden ver.
+
+**Resend kayıtları (18 Aralık kontrolünde DNS'te YOK):** `send` (MX ve
+TXT) ve `resend._domainkey` (TXT) ne herkese açık DNS'te ne İsimtescil'in
+ad sunucusunda görünüyor. Resend panelinde Domains → `ciftci365.com`
+sayfasındaki üç kaydı aynı adlarla ekle (değerler panelde; MX değeri
+`feedback-smtp.<bölge>.amazonses.com` biçiminde, öncelik 10). Bunlar
+olmadan Resend'den `noreply@ciftci365.com` ile posta gitmez; bugün
+yalnız hesaplı giriş (kapalı) kullanıyor.
+
 ## 6. HTTPS'i zorunlu yap
 
 1. Repo → **Settings → Pages**. "Custom domain" altında "DNS check
@@ -250,10 +292,15 @@ dig ciftci365.com CNAME +short
 
 # E-posta (hizmet kurulduktan sonra)
 dig ciftci365.com MX +short
+# ImprovMX (5C): 10 mx1.improvmx.com. / 20 mx2.improvmx.com.
 # Zoho: 10 mx.zoho.eu. / 20 mx2.zoho.eu. / 50 mx3.zoho.eu.
 # Google: 1 smtp.google.com.
 
 dig ciftci365.com TXT +short
+# yalnız BİR v=spf1 satırı (5C: "v=spf1 include:spf.improvmx.com ~all")
+dig _dmarc.ciftci365.com TXT +short   # yalnız BİR "v=DMARC1; p=none"
+dig send.ciftci365.com MX +short      # Resend: feedback-smtp….amazonses.com
+dig resend._domainkey.ciftci365.com TXT +short   # Resend DKIM: "p=…"
 # yalnız BİR v=spf1 satırı (include:zoho.eu ya da include:_spf.google.com)
 # ve varsa doğrulama satırı
 
