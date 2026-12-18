@@ -96,8 +96,10 @@ bir iki dakikada yayınlar.
 
 ## Açık işler
 
-- **Destek e-posta adresi:** `kullanim-kosullari.html` bölüm 9 ve
-  `destek.html`'de "Destek e-posta adresi yakında burada" yazıyor. Hazır
+- **Destek e-posta adresi:** `destek.html`'de "Destek e-posta adresi yakında
+  burada" yazıyor (`kullanim-kosullari.html` bölüm 9 Build 26'dan beri
+  uygulamadaki "Soru ve öneri gönder" yolunu anlatıyor; `destek-eposta` dalı
+  o bölümle çakışır, alınırken uygulama metniyle birlikte yeniden yazılmalı). Hazır
   değişiklik `destek-eposta` dalında (`info@ciftci365.com`, `mailto:`
   bağlantısı); e-posta hizmeti (Zoho Mail ya da Google Workspace, karar sonra) kurulup adres çalışınca o dal `main`'e alınır.
   Veri sorumlusu iletişimi (`gizlilik.html` bölüm 1 ve 10, `hesap-silme.html`
