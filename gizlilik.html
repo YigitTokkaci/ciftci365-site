@@ -56,7 +56,7 @@
   <div class="ozet">
     <ul>
       <li>Kayıtların (tarlalar, gider ve gelirler, satışlar, faturalar, depo, ekip, görevler) <strong>yalnızca kendi telefonunda</strong> saklanır; bize ya da bir sunucuya gönderilmez.</li>
-      <li>Telefonundan yalnızca iki şey çıkar: <strong>hava durumu</strong> için yaklaşık konum ya da şehir adı (Open-Meteo) ve <strong>fatura taramadaki Google ML Kit'in</strong> kullanım ve hata istatistiği (Google).</li>
+      <li>Telefonundan kendiliğinden yalnızca iki şey çıkar: <strong>hava durumu</strong> için yaklaşık konum ya da şehir adı (Open-Meteo) ve <strong>fatura taramadaki Google ML Kit'in</strong> kullanım ve hata istatistiği (Google). Destek e-postasını ise yalnızca sen gönderirsin (bölüm 4).</li>
       <li>Reklam yok, izleme yok, verilerin satılmaz.</li>
       <li>Hesabını ve bütün kayıtlarını uygulamanın içinden kalıcı olarak silebilirsin: <span class="yol">Ayarlar → Hesabı Sil</span> (adım adım anlatım: <a href="hesap-silme.html">ciftci365.com/hesap-silme.html</a>).</li>
     </ul>
@@ -101,14 +101,14 @@
         <tr><td data-etiket="Bilgi">E-posta ve telefon (isteğe bağlı)</td><td data-etiket="Amaç">Yalnızca kendi kaydında durur; sana mesaj göndermek için kullanılmaz</td><td data-etiket="Nerede">Telefonda</td></tr>
         <tr><td data-etiket="Bilgi">Tarım kayıtların: tarlalar, gider, gelir, satış, alacak, tahsilat, depo, ekip, yövmiye, araç, görev</td><td data-etiket="Amaç">Maliyet, kâr, verim ve alacak hesapları, raporlar, hatırlatmalar</td><td data-etiket="Nerede">Telefonda</td></tr>
         <tr><td data-etiket="Bilgi">Taranan faturalar (görüntü ve PDF) ve okunan yazılar</td><td data-etiket="Amaç">Gider kaydı ve fatura arşivi</td><td data-etiket="Nerede">Telefonda</td></tr>
-        <tr><td data-etiket="Bilgi">Hata kaydı</td><td data-etiket="Amaç">Uygulamanın kendi hatalarını kaydeder; kayıt içeriğin ve kişisel bilgi yazılmaz. Telefondan çıkmaz.</td><td data-etiket="Nerede">Telefonda</td></tr>
+        <tr><td data-etiket="Bilgi">Hata kaydı</td><td data-etiket="Amaç">Uygulamanın kendi hatalarını kaydeder; kayıt içeriğin ve kişisel bilgi yazılmaz. Sen destek e-postası göndermedikçe telefondan çıkmaz (bölüm 4).</td><td data-etiket="Nerede">Telefonda</td></tr>
       </tbody>
     </table>
   </div>
   <p>Alıcılarının ve işçilerinin adlarını sen girersen, bunlar da yalnızca telefonunda durur. Başkalarına ait bilgileri girerken onları bilgilendirmek senin sorumluluğundadır.</p>
 
   <h2 id="internet">4. İnternete çıkan bilgiler</h2>
-  <p>Uygulama yalnızca iki iş için internete bağlanır. Başka bir analiz, reklam ya da çökme raporlama hizmeti kullanılmaz.</p>
+  <p>Uygulama kendiliğinden yalnızca iki iş için internete bağlanır: hava durumu ve fatura taramadaki ML Kit istatistiği. Üçüncü yol, senin elle gönderdiğin destek e-postasıdır. Başka bir analiz, reklam ya da çökme raporlama hizmeti kullanılmaz.</p>
 
   <h3>Hava durumu (Open-Meteo)</h3>
   <ul>
@@ -125,6 +125,14 @@
     <li>Ancak ML Kit, aracın çalışmasını izlemek ve geliştirmek için Google'a kullanım ve hata istatistikleri gönderir: telefonun modeli ve işletim sistemi sürümü, uygulamanın adı ve sürümü, seni doğrudan tanımlamayan, bu kuruluma özgü bir kimlik, aracın ne kadar sürede çalıştığı, araç ayarları, olay türü ve hata kodları. Bu bilgiler adını, e-postanı ya da fatura içeriğini içermez.</li>
     <li>Bu gönderim tarama yapıldıktan sonra olur; Google'ın belgelediği bir kapatma yolu yoktur. Fatura taramayı kullanmazsan bu istatistik oluşmaz.</li>
     <li>Google bu verileri ABD dahil yurt dışındaki sunucularında işleyebilir. Google'ın açıklamaları: <a href="https://developers.google.com/ml-kit/terms" rel="noopener">ML Kit koşulları</a>, <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">Android veri beyanı</a>, <a href="https://developers.google.com/ml-kit/ios-data-disclosure" rel="noopener">iOS veri beyanı</a>.</li>
+  </ul>
+
+  <h3>Destek e-postası (yalnız sen gönderirsen)</h3>
+  <ul>
+    <li><span class="yol">Diğer → Destek → "Soru ve öneri gönder"</span> (ya da <span class="yol">Ayarlar → "Soru ve öneri gönder"</span>)'e basarsan telefonundaki e-posta uygulaması yeni bir taslakla açılır.</li>
+    <li>Taslağa uygulamanın sürümü, telefonun modeli, işletim sisteminin sürümü ve son hata kayıtları (en çok 10 satır: zaman, ekran adı, hata türü ve kod satırları) eklenir. Adın, kullanıcı adın, kayıtların ve faturaların eklenmez.</li>
+    <li>Taslağı gönderilmeden önce görebilir, değiştirebilir ya da silebilirsin; göndermeyi sen yaparsın. Göndermezsen telefonundan hiçbir şey çıkmaz.</li>
+    <li>Gönderdiğin e-posta kendi e-posta hizmetin üzerinden bize ulaşır ve yalnızca sorunu çözmek ve önerini değerlendirmek için kullanılır.</li>
   </ul>
 
   <h2 id="izinler">5. Telefon izinleri ve bildirimler</h2>
@@ -160,6 +168,7 @@
     <li>Kayıtların kimseyle paylaşılmaz, satılmaz ve reklam için kullanılmaz. Uygulamada reklam ve izleme yoktur.</li>
     <li>Bölüm 4'teki bilgiler hizmeti sağlayan iki tarafa gider: hava durumu için Open-Meteo, fatura tarama istatistiği için Google. İkisinin de sunucuları yurt dışındadır.</li>
     <li>Anket deneme sürümünde oylar Supabase'in Almanya'daki sunucusunda tutulur (bölüm 7).</li>
+    <li>Destek e-postasını gönderirsen kendi e-posta hizmetin üzerinden bize ulaşır; kimseyle paylaşılmaz.</li>
   </ul>
 
   <h2 id="saklama">9. Saklama ve silme</h2>
