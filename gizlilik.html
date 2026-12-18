@@ -49,8 +49,8 @@
   </div>
 </div>
 <div class="kap metin">
-  <p class="yururluk">Yürürlük tarihi: 17 Aralık 2026</p>
-  <p class="yururluk">Son güncelleme: 17 Aralık 2026</p>
+  <p class="yururluk">Yürürlük tarihi: 18 Aralık 2026</p>
+  <p class="yururluk">Metin sürümü 1.1 · Son güncelleme: 18 Aralık 2026</p>
   <p>Bu metin, Çiftçi365 uygulamasını kullanırken girdiğin bilgilerin nerede tutulduğunu, telefonundan hangi bilgilerin çıktığını ve nasıl silebileceğini açıklar. Uygulamanın bugünkü sürümünü anlatır. Bu web sitesi için ayrıca <a href="#web-sitesi">"Bu web sitesi"</a> bölümüne bak.</p>
 
   <div class="ozet">
@@ -95,7 +95,7 @@
       <thead><tr><th scope="col">Bilgi</th><th scope="col">Amaç</th><th scope="col">Nerede</th></tr></thead>
       <tbody>
         <tr><td data-etiket="Bilgi">Ad, soyad, kullanıcı adı</td><td data-etiket="Amaç">Uygulamaya giriş, seni ekranda tanımak, aynı telefondaki hesapları ayrı tutmak</td><td data-etiket="Nerede">Telefonda</td></tr>
-        <tr><td data-etiket="Bilgi">Şifre</td><td data-etiket="Amaç">Giriş. Düz metin olarak saklanmaz: rastgele bir tuz eklenerek yavaş ve geri döndürülemez bir yöntemle (PBKDF2-HMAC-SHA256) özetlenir; yalnızca bu özet saklanır. Uygulamanın eski sürümünde kaydedilmiş (tuzsuz) özet, şifreni bir sonraki girişinde bu yönteme geçirilir.</td><td data-etiket="Nerede">Telefonda</td></tr>
+        <tr><td data-etiket="Bilgi">Şifre</td><td data-etiket="Amaç">Giriş. Düz metin olarak saklanmaz: rastgele bir tuz eklenerek yavaş ve geri döndürülemez bir yöntemle (PBKDF2-HMAC-SHA256) özetlenir; yalnızca bu özet saklanır. Bu, telefonuna ya da bir yedek dosyasına erişen birinin şifreni okuyamaması ve tahmin etmesinin zorlaşması içindir. Uygulamanın eski sürümünde kaydedilmiş (tuzsuz) özet, şifreni bir sonraki girişinde bu yönteme geçirilir.</td><td data-etiket="Nerede">Telefonda</td></tr>
         <tr><td data-etiket="Bilgi">Güvenlik sorusu ve cevabı</td><td data-etiket="Amaç">Şifreni unutursan sıfırlayabilmen için. Cevap da şifre gibi tuzlu ve yavaş bir özet (PBKDF2-HMAC-SHA256) olarak saklanır; eski sürümde kaydedilmiş cevap, bir sonraki kullanışında bu yönteme geçirilir. Cevabın eski yöntemle kaydedildiyse girişten sonra cevabını bir kez yeniden yazman istenir; "Sonra" dersen bir daha sorulmaz.</td><td data-etiket="Nerede">Telefonda</td></tr>
         <tr><td data-etiket="Bilgi">Şehir / ilçe (isteğe bağlı)</td><td data-etiket="Amaç">Hava durumu konumunu ayarlamak</td><td data-etiket="Nerede">Telefonda; ad, konumu bulmak için Open-Meteo'ya gönderilir (bölüm 4)</td></tr>
         <tr><td data-etiket="Bilgi">E-posta ve telefon (isteğe bağlı)</td><td data-etiket="Amaç">Yalnızca kendi kaydında durur; sana mesaj göndermek için kullanılmaz</td><td data-etiket="Nerede">Telefonda</td></tr>
@@ -113,7 +113,7 @@
   <h3>Hava durumu (Open-Meteo)</h3>
   <ul>
     <li>7 günlük tahmin, anahtarsız ve ücretsiz bir hava servisi olan Open-Meteo'dan (<code>api.open-meteo.com</code>) alınır.</li>
-    <li><strong>Konumunu kullanmayı seçersen</strong> telefonun konumu bir kez, düşük doğrulukla alınır. Enlem ve boylam iki ondalığa yuvarlanır (yaklaşık 1 km) ve servise yalnızca bu yuvarlanmış değer gönderilir. Kesin konumun gönderilmez; konum arka planda izlenmez.</li>
+    <li><strong>Konumunu kullanmayı seçersen</strong> telefonun konumu bir kez, düşük doğrulukla alınır. Enlem ve boylam 0,02 derecelik adıma yuvarlanır (yaklaşık 2 km) ve servise yalnızca bu yuvarlanmış değer gönderilir. Kesin konumun gönderilmez; konum arka planda izlenmez.</li>
     <li><strong>Şehir adı yazarsan</strong> (ya da kayıt olurken şehir girdiysen) bu ad, konumunu bulmak için Open-Meteo'nun arama servisine (<code>geocoding-api.open-meteo.com</code>) gönderilir.</li>
     <li>Adın, kullanıcı adın ya da kayıtların gönderilmez. Her internet isteğinde olduğu gibi servis, isteğin geldiği IP adresini görür.</li>
     <li>Konum izni vermek zorunlu değildir; şehir adı yazarak da hava durumunu görebilirsin. Seçtiğin konum telefonunda saklanır.</li>
@@ -179,7 +179,7 @@
   <p>ciftci365.com çerez kullanmaz, ziyaretini izlemez, analiz ya da reklam aracı içermez ve başka sitelerden yazı tipi ya da kod yüklemez. Site, barındırma hizmeti (GitHub Pages) üzerinden sunulur; barındırma sağlayıcısı güvenlik ve işletim için ziyaretçilerin IP adresini teknik kayıtlarında tutabilir.</p>
 
   <h2 id="degisiklik">12. Değişiklikler</h2>
-  <p>Uygulamaya sunucu gerektiren bir özellik (örneğin hesapla giriş ya da bulut yedek) eklenirse ya da telefondan çıkan bilgiler değişirse bu metin güncellenir ve yürürlük tarihi değişir. Uygulamadaki metin de aynı şekilde güncellenir.</p>
+  <p>Uygulamaya sunucu gerektiren bir özellik (örneğin hesapla giriş, bulut yedek ya da sunucudan bildirim) eklenirse bu metin güncellenir ve onayın yeniden istenir. Telefondan çıkan bilgiler değişirse de bu metin güncellenir. Her güncellemede yürürlük tarihi değişir; uygulamadaki metin de aynı şekilde güncellenir.</p>
 </div>
 </main>
 
