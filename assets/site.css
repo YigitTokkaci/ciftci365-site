@@ -81,6 +81,7 @@ body.sade { min-height: 100vh; min-height: 100svh; display: flex; flex-direction
 .kapak h1 { margin: 0 0 12px; font-size: 1.9rem; line-height: 1.25; text-wrap: balance; }
 .kapak p { margin: 0 auto; max-width: 30em; color: #E6EFEF; font-size: 1.15rem; text-wrap: balance; }
 .sade .alt ul { justify-content: center; }
+.sade .alt .telif { margin: -6px 0 0; text-align: center; font-size: 0.8rem; opacity: 0.75; }
 
 /* Metin sayfaları */
 .sayfa-basi { background: var(--petrol); color: #fff; padding: 28px 0 32px; }
