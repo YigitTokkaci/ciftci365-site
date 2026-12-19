@@ -8,7 +8,7 @@
 
 | Dosya | Sayfa |
 |---|---|
-| `index.html` | Ana sayfa: özellikler, ekran görüntüleri (örnek verilerle), mağaza yerleri ("Yakında") |
+| `index.html` | Ana sayfa (yayına kadar sade): logo, başlık, tek cümle, alt bilgide dört bağlantı. Uygulama yayına girene kadar tanıtım, ekran görüntüsü ve mağaza rozeti yok (kullanıcı kararı, 19 Aralık 2026) |
 | `gizlilik.html` | Gizlilik Politikası (KVKK aydınlatma metni) |
 | `kullanim-kosullari.html` | Kullanım Koşulları |
 | `hesap-silme.html` | Hesap ve veri silme (Google Play'in istediği herkese açık adres) |
@@ -16,13 +16,14 @@
 | `404.html` | Bulunamayan sayfa (kökten yollarla; her adreste sunulur) |
 
 Diğerleri: `assets/site.css`, `assets/img/` (simge, yazılı logo, paylaşım
-görseli `og.jpg`, ekran görüntüleri `ekran/*.webp`), `favicon.ico`,
+görseli `og.jpg`; eski ekran görüntüleri 19 Aralık 2026'da silindi),
+`favicon.ico`,
 `favicon-32.png`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`,
 `CNAME` (GitHub Pages özel alan adı), `.nojekyll` (GitHub Pages dosyaları
 olduğu gibi sunsun).
 
-Üst menü ve alt bilgi her sayfada tekrar eder; bir bağlantı değişirse altı
-dosyada da değiştir.
+Üst menü ve alt bilgi her sayfada tekrar eder (sade ana sayfada üst menü
+yok, yalnız alt bilgi); bir bağlantı değişirse altı dosyada da değiştir.
 
 ## Yerelde önizleme
 
@@ -104,9 +105,11 @@ bir iki dakikada yayınlar.
   bağlantısı); e-posta hizmeti (Zoho Mail ya da Google Workspace, karar sonra) kurulup adres çalışınca o dal `main`'e alınır.
   Veri sorumlusu iletişimi (`gizlilik.html` bölüm 1 ve 10, `hesap-silme.html`
   bölüm 7) şimdiden `info@ciftci365.com`.
-- **Mağaza bağlantıları:** `index.html`'deki "Yakında" düğmeleri (iki yer).
-  Apple ve Google'ın resmî rozetlerini kullanacaksan kendi sitelerindeki
-  kurallara göre indirip `assets/img/` altına koy (dışarıdan yükleme yok).
+- **Mağaza bağlantıları ve tanıtım:** yayına kadar ana sayfa sade; yayında
+  tanıtım bölümleri ve mağaza bağlantıları yeniden yazılır (eski hali
+  git geçmişinde, `0d3c409` commit'inde). Apple ve Google'ın resmî
+  rozetlerini kullanacaksan kendi sitelerindeki kurallara göre indirip
+  `assets/img/` altına koy (dışarıdan yükleme yok).
 - **Uygulamayla birebir (Build 26'dan beri):** `gizlilik.html` ve
   `kullanim-kosullari.html`'nin metni uygulamadaki `YasalMetinler.kvkkMetni`
   ve `kosullarMetni` ile paragraf paragraf aynı; üstteki "Yürürlük tarihi" ve
