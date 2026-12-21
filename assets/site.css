@@ -30,6 +30,8 @@ body {
   line-height: 1.6;
   color: var(--metin);
   background: var(--zemin);
+  /* Dar telefonda uzun adres ya da kelime satırı taşırmasın. */
+  overflow-wrap: break-word;
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -102,6 +104,7 @@ body.sade { min-height: 100vh; min-height: 100svh; display: flex; flex-direction
 .yol {
   font-weight: 600; color: var(--marka); white-space: normal;
 }
+.bilgi a, .uyari a { overflow-wrap: anywhere; }
 .icindekiler {
   background: var(--yuzey); border: 1px solid var(--ayirici); border-radius: var(--kose);
   padding: 16px 20px; margin: 0 0 8px;
